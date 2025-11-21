@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <script>
+       
+// DÉCLARATION DES VARIABLES
+let motDePasse = "ousmanekeita1";      
+let resultatValidation = true;          
+
+console.log("Début de la validation du mot de passe...");
+
+// VÉRIFICATION 1 : LONGUEUR MINIMUM
+// .length est une propriété qui retourne le nombre de caractères
+if (motDePasse.length < 8) {
+    // Ce bloc s'exécute SI la condition est vraie (longueur < 8)
+    console.log("❌ Erreur : Le mot de passe est trop court.");
+    // Opérateur d'affectation = pour modifier la variable
+    resultatValidation = false;
+}
+
+// VÉRIFICATION 2 : CONTIENT AU MOINS UN CHIFFRE
+// /\d/ est une expression régulière qui signifie "un chiffre"
+// .test() est une méthode qui vérifie si la regex correspond
+let contientChiffre = /\d/.test(motDePasse);
+
+if (!contientChiffre) {
+    // Ce bloc s'exécute SI contientChiffre est false
+    console.log("❌ Erreur : Le mot de passe doit contenir au moins un chiffre.");
+    resultatValidation = false;
+}
+
+// VÉRIFICATION 3 : MOT DE PASSE INTERDIT
+if (motDePasse === "password") {
+    // Ce bloc s'exécute SI le mot de passe est exactement "password"
+    console.log("❌ Erreur : Ce mot de passe est interdit.");
+    resultatValidation = false;
+}
+
+// STRUCTURE CONDITIONNELLE FINALE
+// Vérifie la valeur finale du booléen resultatValidation
+if (resultatValidation === true) {
+    // Ce bloc s'exécute SI toutes les vérifications sont passées
+    console.log("✅ Succès : Le mot de passe est sécurisé et validé.");
+} else {
+    // Ce bloc s'exécute SI au moins une vérification a échoué
+    console.log("❌ Échec : Veuillez revoir votre mot de passe pour corriger les erreurs ci-dessus.");
+}
+    </script>
+</body>
+</html>

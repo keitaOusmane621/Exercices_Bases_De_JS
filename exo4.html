@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <script>
+        // Exercice 2 Augmenté : La Validation de Mot de Passe Sécurisé (avec Fonctions)
+
+// =============================================
+// DÉCLARATION DE LA VARIABLE GLOBALE
+// =============================================
+
+let motDePasse = "keitakadiatouousmane";  // Variable globale de type String
+
+console.log("=== VALIDATION DE MOT DE PASSE AVEC FONCTIONS ===");
+console.log(`Mot de passe à valider : "${motDePasse}"`);
+console.log("=".repeat(50));
+
+// =============================================
+// FONCTIONS DE VALIDATION (PORTÉE)
+// =============================================
+
+/**
+ * A. Fonction verifierLongueur
+ * Vérifie si le mot de passe a une longueur suffisante
+ * @param {string} mdp - Le mot de passe à vérifier
+ * @returns {boolean} true si la longueur est valide, false sinon
+ */
+function verifierLongueur(mdp) {
+    // Déclaration d'une constante LOCALE dans la fonction
+    const LONGUEUR_MIN = 8;
+    
+    // Vérifie si la longueur de mdp est >= LONGUEUR_MIN
+    let estValide = mdp.length >= LONGUEUR_MIN;
+    
+    // Affiche un message d'erreur si la condition n'est pas remplie
+    if (!estValide) {
+        console.log(`❌ Erreur : Le mot de passe doit contenir au moins ${LONGUEUR_MIN} caractères.`);
+        console.log(`   Longueur actuelle : ${mdp.length} caractères`);
+    } else {
+        console.log(`✅ Longueur valide : ${mdp.length} caractères (minimum ${LONGUEUR_MIN})`);
+    }
+    
+    // Retourne le résultat (Boolean)
+    return estValide;
+}
+
+/**
+ * B. Fonction verifierContientChiffre
+ * Vérifie si le mot de passe contient au moins un chiffre
+ * @param {string} mdp - Le mot de passe à vérifier
+ * @returns {boolean} true si contient un chiffre, false sinon
+ */
+function verifierContientChiffre(mdp) {
+    // Vérifie si mdp contient au moins un chiffre avec expression régulière
+    let contientChiffre = /\d/.test(mdp);
+    
+    // Affiche un message d'erreur si la condition n'est pas remplie
+    if (!contientChiffre) {
+        console.log("❌ Erreur : Le mot de passe doit contenir au moins un chiffre.");
+    } else {
+        // Trouve le premier chiffre pour l'afficher
+        let chiffreTrouve = mdp.match(/\d/)[0];
+        console.log(`✅ Contient un chiffre : ✓ (${chiffreTrouve})`);
+    }
+    
+    // Retourne le résultat (Boolean)
+    return contientChiffre;
+}
+
+/**
+ * C. Fonction verifierInterdit
+ * Vérifie si le mot de passe n'est pas un mot de passe interdit
+ * @param {string} mdp - Le mot de passe à vérifier
+ * @param {string} motInterdit - Le mot de passe interdit
+ * @returns {boolean} true si différent du mot interdit, false sinon
+ */
+function verifierInterdit(mdp, motInterdit) {
+    // Vérifie si mdp est strictement différent de motInterdit (!==)
+    let nEstPasInterdit = mdp !== motInterdit;
+    
+    // Affiche un message d'erreur si la condition n'est pas remplie
+    if (!nEstPasInterdit) {
+        console.log(`❌ Erreur : Le mot de passe "${motInterdit}" est interdit.`);
+    } else {
+        console.log(`✅ Mot de passe autorisé : différent de "${motInterdit}"`);
+    }
+    
+    // Retourne le résultat (Boolean)
+    return nEstPasInterdit;
+}
+
+// =============================================
+// FONCTION PRINCIPALE validerMotDePasse
+// =============================================
+
+/**
+ * Fonction principale qui orchestre toutes les validations
+ * @param {string} mdpAChecker - Le mot de passe à valider
+ */
+function validerMotDePasse(mdpAChecker) {
+    console.log("\n--- LANCEMENT DE LA VALIDATION ---");
+    console.log(`Validation du mot de passe : "${mdpAChecker}"`);
+    console.log("-".repeat(40));
+    
+    // Appel des trois fonctions de validation avec le paramètre mdpAChecker
+    let estLong = verifierLongueur(mdpAChecker);
+    let aUnChiffre = verifierContientChiffre(mdpAChecker);
+    let nEstPasInterdit = verifierInterdit(mdpAChecker, "password");
+    
+    console.log("\n" + "=".repeat(40));
+    console.log("RÉSULTATS DES VALIDATIONS :");
+    console.log(`- Longueur suffisante : ${estLong ? '✅' : '❌'}`);
+    console.log(`- Contient un chiffre : ${aUnChiffre ? '✅' : '❌'}`);
+    console.log(`- Mot de passe autorisé : ${nEstPasInterdit ? '✅' : '❌'}`);
+    console.log("=".repeat(40));
+    
+    // Opérateur logique && pour combiner les résultats
+    // Structure de contrôle if/else
+    if (estLong && aUnChiffre && nEstPasInterdit) {
+        // SI tous les résultats sont true
+        console.log("\n🎉 SUCCÈS : Mot de passe validé !");
+        console.log("✅ Votre mot de passe respecte toutes les règles de sécurité.");
+    } else {
+        // SINON (au moins une validation a échoué)
+        console.log("\n💥 ÉCHEC : Veuillez corriger les erreurs ci-dessus.");
+        console.log("❌ Votre mot de passe ne respecte pas toutes les règles de sécurité.");
+    }
+}
+
+// =============================================
+// EXÉCUTION
+// =============================================
+
+// Appel de la fonction principale avec la variable globale motDePasse
+validerMotDePasse(motDePasse);
+
+// =============================================
+// VERSION AVANCÉE : TESTER PLUSIEURS MOTS DE PASSE
+// =============================================
+
+console.log("\n\n" + "=".repeat(60));
+console.log("TESTS AVEC DIFFÉRENTS MOTS DE PASSE");
+console.log("=".repeat(60));
+
+// Tableau de mots de passe à tester
+let motsDePasseTest = [
+    "MonSuperMDP123",    // ✅ Valide
+    "short",            // ❌ Trop court
+    "SansChiffre",      // ❌ Pas de chiffre
+    "password",         // ❌ Mot interdit
+    "Secur123",         // ✅ Valide
+    "12345678",         // ✅ Valide (mais faible)
+    "abc",              // ❌ Trop court + pas de chiffre
+    "Password123"       // ✅ Valide
+];
+
+// Fonction pour tester plusieurs mots de passe
+function testerMotsDePasse(listeMDP) {
+    listeMDP.forEach((mdp, index) => {
+        console.log(`\n🔍 TEST ${index + 1}/${listeMDP.length} : "${mdp}"`);
+        console.log("-".repeat(30));
+        validerMotDePasse(mdp);
+    });
+}
+
+// Décommentez la ligne suivante pour exécuter les tests multiples :
+// testerMotsDePasse(motsDePasseTest);
+
+// =============================================
+// VERSION INTERACTIVE (BONUS)
+// =============================================
+
+function validerMotDePasseInteractif() {
+    console.log("\n\n" + "🎯 VERSION INTERACTIVE");
+    console.log("=".repeat(30));
+    
+    // Simuler une saisie utilisateur (dans un vrai projet, utiliser prompt())
+    let mdpUtilisateur = "MonNouveauMDP456";
+    console.log(`Mot de passe saisi : "${mdpUtilisateur}"`);
+    
+    // Validation détaillée
+    let validations = {
+        longueur: verifierLongueur(mdpUtilisateur),
+        chiffre: verifierContientChiffre(mdpUtilisateur),
+        interdit: verifierInterdit(mdpUtilisateur, "password")
+    };
+    
+    // Calcul du score de sécurité
+    let score = Object.values(validations).filter(v => v).length;
+    let total = Object.values(validations).length;
+    
+    console.log(`\n📊 SCORE DE SÉCURITÉ : ${score}/${total}`);
+    
+    if (score === total) {
+        console.log("🔒 Niveau de sécurité : ÉLEVÉ");
+    } else if (score >= 2) {
+        console.log("🔓 Niveau de sécurité : MOYEN");
+    } else {
+        console.log("🚨 Niveau de sécurité : FAIBLE");
+    }
+}
+
+// Décommentez la ligne suivante pour la version interactive :
+// validerMotDePasseInteractif();
+        </script>
+</body>
+</html>

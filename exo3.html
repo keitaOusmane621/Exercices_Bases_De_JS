@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <script>
+        // Exercice 1 Augmenté : Le Calculateur de Prix et l'Éligibilité Client (avec Fonctions)
+
+// =============================================
+// DÉCLARATION DES VARIABLES GLOBALES (SCOPE)
+// =============================================
+
+let nomArticle = "Clavier Mécanique";      // String
+let prixUnitaire = 75.99;                  // Number
+let quantite = 3;                          // Number
+let clientFidele = true;                   // Boolean
+let tauxReduction = 0.10;                  // Number
+
+// Variable globale TVA
+let TVA = 0.20;                            // 20% de TVA
+
+console.log("=== CALCULATEUR DE PRIX AVEC FONCTIONS ===");
+console.log("Données initiales:");
+console.log(`- Article: ${nomArticle}`);
+console.log(`- Prix unitaire: ${prixUnitaire} GNF`);
+console.log(`- Quantité: ${quantite}`);
+console.log(`- Client fidèle: ${clientFidele}`);
+console.log(`- TVA: ${TVA * 100}%`);
+console.log(`- Taux réduction: ${tauxReduction * 100}%`);
+console.log("-----------------------------------");
+
+// =============================================
+// FONCTION calculerPrixHT
+// =============================================
+
+/**
+ * Calcule le prix total hors taxes
+ * @param {number} prix - Le prix unitaire
+ * @param {number} qte - La quantité
+ * @returns {number} Le prix total hors taxes
+ */
+function calculerPrixHT(prix, qte) {
+    // Calcule le prix total hors taxes : prix * qte
+    let prixHT = prix * qte;
+    
+    // Retourne le résultat
+    return prixHT;
+}
+
+// =============================================
+// FONCTION calculerPrixTotalTTC
+// =============================================
+
+/**
+ * Calcule le prix total TTC (Toutes Taxes Comprises)
+ * @param {number} prixHT - Le prix hors taxes
+ * @returns {number} Le prix total TTC
+ */
+function calculerPrixTotalTTC(prixHT) {
+    // Accède à la variable globale TVA
+    // Calcule le prix TTC : prixHT * (1 + TVA)
+    let prixTTC = prixHT * (1 + TVA);
+    
+    // Retourne le résultat
+    return prixTTC;
+}
+
+// =============================================
+// FONCTION verifierReduction
+// =============================================
+
+/**
+ * Vérifie et applique la réduction si le client est éligible
+ * @param {boolean} estFidele - Statut de fidélité du client
+ * @param {number} prix - Le prix avant réduction
+ * @param {number} taux - Le taux de réduction
+ * @returns {number} Le prix après réduction
+ */
+function verifierReduction(estFidele, prix, taux) {
+    // Déclaration d'une variable LOCALE dans la fonction
+    let prixApresReduction = prix;  // Initialisée avec la valeur du paramètre prix
+    
+    // Structure conditionnelle pour vérifier l'éligibilité
+    // Vérifie SI estFidele est true ET si prix est supérieur à 200
+    if (estFidele && prix > 200) {
+        // Calcule le montant de la réduction
+        let montantReduction = prix * taux;
+        
+        // Met à jour la variable LOCALE prixApresReduction
+        prixApresReduction = prix - montantReduction;
+        
+        console.log(`✓ Réduction de ${montantReduction.toFixed(2)} GNF appliquée !`);
+    } else {
+        if (estFidele) {
+            console.log("ℹ️  Client fidèle mais montant insuffisant pour la réduction");
+        } else {
+            console.log("ℹ️  Client non fidèle - pas de réduction applicable");
+        }
+    }
+    
+    // Retourne la valeur de la variable locale
+    return prixApresReduction;
+}
+
+// =============================================
+// EXÉCUTION ET CONCATÉNATION
+// =============================================
+
+console.log("\n--- CALCULS EN COURS ---");
+
+// Étape 1: Calcul du prix HT
+let prixHT = calculerPrixHT(prixUnitaire, quantite);
+console.log(`Prix HT: ${prixHT.toFixed(2)} GNF`);
+
+// Étape 2: Calcul du prix TTC
+// Appel de calculerPrixTotalTTC avec le prixHT
+let prixTTC = calculerPrixTotalTTC(prixHT);
+console.log(`Prix TTC: ${prixTTC.toFixed(2)} GNF`);
+
+// Étape 3: Vérification et application de la réduction
+// Appel de verifierReduction avec clientFidele, prixTTC et tauxReduction
+let prixFinal = verifierReduction(clientFidele, prixTTC, tauxReduction);
+
+console.log("\n--- RÉSULTAT FINAL ---");
+
+// Affichage du message final avec concaténation
+console.log(`Le prix final (TTC après réduction) pour ${nomArticle} est : ${prixFinal.toFixed(2)} GNF.`);
+
+// =============================================
+// VERSION AVANCÉE AVEC PLUS DE DÉTAILS
+// =============================================
+
+console.log("\n" + "=".repeat(50));
+console.log("DÉTAILS COMPLETS DES CALCULS:");
+console.log("=".repeat(50));
+
+console.log(`1. Prix unitaire: ${prixUnitaire} GNF`);
+console.log(`2. Quantité: ${quantite}`);
+console.log(`3. Prix HT: ${prixUnitaire} × ${quantite} = ${prixHT.toFixed(2)} GNF`);
+console.log(`4. TVA (${TVA * 100}%): ${prixHT.toFixed(2)} × ${TVA} = ${(prixHT * TVA).toFixed(2)} GNF`);
+console.log(`5. Prix TTC: ${prixHT.toFixed(2)} + ${(prixHT * TVA).toFixed(2)} = ${prixTTC.toFixed(2)} GNF`);
+
+if (clientFidele && prixTTC > 200) {
+    let reduction = prixTTC * tauxReduction;
+    console.log(`6. Réduction (${tauxReduction * 100}%): ${reduction.toFixed(2)} GNF`);
+    console.log(`7. Prix final: ${prixTTC.toFixed(2)} - ${reduction.toFixed(2)} = ${prixFinal.toFixed(2)} GNF`);
+} else {
+    console.log(`6. Réduction: Non applicable`);
+    console.log(`7. Prix final: ${prixFinal.toFixed(2)} GNF (identique au TTC)`);
+}
+        </script>
+</body>
+</html>

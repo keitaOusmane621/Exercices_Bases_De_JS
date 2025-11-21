@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Exo1_JS</title>
+</head>
+<body>
+    <h1>Calculateur de Prix</h1>
+    <div id="resultat"></div>
+    
+    <script>
+        // DÉCLARATION DES VARIABLES - Début de l'exercice
+        let nomArticle = "Clavier Mécanique";
+        let prixUnitaire = 5000;
+        let quantite = 3;
+        let clientFidele = true;
+
+        // Calcule le prix total = prix unitaire × quantité
+        let prixTotal = prixUnitaire * quantite;
+        
+        // Déclare une variable 'tauxReduction' de type number
+        // 0.10 représente 10% de réduction
+        let tauxReduction = 0.10;
+
+        // CONCATÉNATION - Préparation de l'affichage HTML
+        // Initialise la variable 'resultat' avec un titre
+        let resultat = "<h2>Détails de la commande:</h2>";
+        
+        // Ajoute (concatène) les informations sur l'article
+        resultat += "<p><strong>Article:</strong> " + nomArticle + "</p>";
+        
+        // Ajoute les informations sur le prix unitaire
+        resultat += "<p><strong>Prix unitaire:</strong> " + prixUnitaire + " GNF</p>";
+        
+        // Ajoute les informations sur la quantité
+        resultat += "<p><strong>Quantité:</strong> " + quantite + "</p>";
+        
+        // Ajoute les informations sur le statut client avec opérateur ternaire
+        // Condition ? valeur_si_vrai : valeur_si_faux
+        resultat += "<p><strong>Client fidèle:</strong> " + (clientFidele ? 'Oui' : 'Non') + "</p>";
+
+        // STRUCTURE DE CONTRÔLE - Condition if/else
+        
+        // Vérifie SI le client est fidèle ET si le prix total > 20000
+    
+        if (clientFidele && prixTotal > 200000) {
+            // Si la condition est vraie, calcule le montant de la réduction
+            let montantReduction = prixTotal * tauxReduction;
+            
+            prixTotal = prixTotal - montantReduction;
+            
+            // Ajoute un message de réduction au résultat HTML
+            resultat += "<p style='color: green;'><strong>Réduction appliquée:</strong> " + montantReduction + " €</p>";
+        }
+        // SINON (else implicite) - le prix total reste inchangé
+
+        // DÉTERMINE LE STATUT CLIENT pour l'affichage final
+        // Utilise l'opérateur ternaire pour convertir le booléen en texte
+        let statutClient = clientFidele ? 'Fidèle' : 'Non-Fidèle';
+        
+        // Ajoute le prix total final au résultat HTML
+        resultat += "<h3>Total: " + prixTotal + " GNF</h3>";
+        
+        // AFFICHAGE - Insère le résultat dans la page HTML
+        document.getElementById('resultat').innerHTML = resultat;
+        
+        // AFFICHAGE CONSOLE - Affiche aussi dans la console du navigateur
+        console.log("La commande de " + nomArticle + " (x" + quantite + ") par le client " + statutClient + " s'élève à " + prixTotal + " GNF.");
+    </script>
+</body>
+</html>
